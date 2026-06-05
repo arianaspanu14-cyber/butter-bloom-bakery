@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #3D2C1E;
+    background-color: #FFFDF9;
+  }
+
+  ::selection {
+    background-color: #FFB3C4;
+    color: #2A1F14;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32;
+  }
+
+  .container-bakery {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .heading-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 bg-rose-400 text-white font-medium rounded-full
+           hover:bg-rose-500 active:bg-rose-600 transition-all duration-300
+           hover:shadow-lg hover:shadow-rose-300/40 hover:-translate-y-0.5
+           focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2 focus:ring-offset-cream-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent text-bakery-dark font-medium rounded-full
+           border-2 border-warm-400 hover:bg-warm-100 hover:border-warm-500
+           transition-all duration-300 hover:-translate-y-0.5
+           focus:outline-none focus:ring-2 focus:ring-warm-400 focus:ring-offset-2 focus:ring-offset-cream-50;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #E8708A, #C9A872);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-bakery {
+    background: linear-gradient(135deg, #FFF8EE 0%, #FFE8ED 50%, #FFF5F7 100%);
+  }
+
+  .bg-gradient-dark {
+    background: linear-gradient(135deg, #2A1F14 0%, #3D2C1E 100%);
+  }
+
+  .masonry-grid {
+    columns: 2;
+    column-gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .masonry-grid {
+      columns: 3;
+      column-gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .masonry-grid {
+      columns: 4;
+      column-gap: 1.5rem;
+    }
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .masonry-item {
+      margin-bottom: 1.5rem;
+    }
+  }
+}
